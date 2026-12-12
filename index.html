@@ -1438,11 +1438,12 @@ const CFG = {
     "photo": ""
    }
   ]
- }
+ },
+ "apiOff": true
 };
 const LIVE = !!CFG.live, API = CFG.api || ''; let BUSY = {}, CAP = CFG.capacity || 1, SEND = false;
 /* live sites: prices, hours, promo and jobs come from the admin page; busy slots from confirmed bookings */
-if (LIVE){
+if (LIVE && !CFG.apiOff){
   const get = u => Promise.race([fetch(u, {cache:'no-store'}).then(r => r.ok ? r.json() : null), new Promise(r => setTimeout(() => r(null), 1500))]).catch(() => null);
   const [O, B] = await Promise.all([get(API + '/api/site'), get(API + '/api/slots')]);
   if (B && B.busy) BUSY = B.busy;
@@ -1924,7 +1925,7 @@ if (CFG.hero.type === 'f1' || CFG.layout === 'f1'){
   }
 }
 $('#fSub').textContent = CFG.logoSub; $('#footName').textContent = CFG.logo;
-$('#fInfo').innerHTML = '<span>' + esc(CFG.address.join(', ')) + '</span><span>' + esc(CFG.phone) + '</span>' + (CFG.instagram ? '<a href="https://instagram.com/' + CFG.instagram + '" target="_blank" rel="noopener">Instagram @' + esc(CFG.instagram) + '</a>' : '') + '<nav aria-label="Rechtliches"><a href="' + (CFG.legal ? 'impressum.html' : '#top') + '">Impressum</a><a href="' + (CFG.legal ? 'datenschutz.html' : '#top') + '">Datenschutz</a>' + (LIVE ? '<a href="' + (API ? API + '/' : '') + 'admin/" rel="nofollow">Verwaltung</a>' : '') + '</nav>';
+$('#fInfo').innerHTML = '<span>' + esc(CFG.address.join(', ')) + '</span><span>' + esc(CFG.phone) + '</span>' + (CFG.instagram ? '<a href="https://instagram.com/' + CFG.instagram + '" target="_blank" rel="noopener">Instagram @' + esc(CFG.instagram) + '</a>' : '') + '<nav aria-label="Rechtliches"><a href="' + (CFG.legal ? 'impressum.html' : '#top') + '">Impressum</a><a href="' + (CFG.legal ? 'datenschutz.html' : '#top') + '">Datenschutz</a>' + (LIVE && !CFG.apiOff ? '<a href="' + (API ? API + '/' : '') + 'admin/" rel="nofollow">Verwaltung</a>' : '') + '</nav>';
 $('#copyPhone').addEventListener('click', e => {
   const btn = e.currentTarget, sel = () => getSelection().selectAllChildren($('#phone'));
   try { navigator.clipboard.writeText(CFG.phone).then(() => { btn.textContent = 'Kopiert'; setTimeout(() => btn.textContent = 'Nummer kopieren', 1800); }, sel); } catch (_) { sel(); }
