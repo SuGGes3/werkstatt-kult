@@ -393,6 +393,18 @@ section{scroll-margin-top:72px}
 .icard p{color:var(--mute);font-size:15px}
 
 /* stage: giant two-line phrase split around a tilted photo card that slides (ref 2) */
+/* gallery as a photo grid (galleryStyle:"grid"): heading + bento grid, click opens the lightbox */
+.gx-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,36px)}
+.gx-head h2{margin:0}
+.gx-head p{margin:0;max-width:30em;color:var(--mute)}
+.gx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(170px,17vw,240px);gap:12px}
+.gx button{position:relative;border:0;padding:0;margin:0;border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:var(--card-2)}
+.gx button:first-child{grid-row:span 2}
+.gx button:nth-child(2){grid-column:span 2}
+.gx img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gx button:hover img{transform:scale(1.04)}
+.gx span{position:absolute;left:10px;bottom:10px;padding:7px 12px;border-radius:999px;font-size:12px;color:#fff;background:rgba(15,15,18,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#galerie.gx-on .st-nav{display:none}
 .stage2{position:relative;padding-block:clamp(70px,9vw,130px)}
 .st-line{display:flex;justify-content:space-between;gap:calc(clamp(190px,23vw,300px) + 60px);margin:0;font:var(--head-w,600) clamp(40px,6.6vw,104px)/1.02 var(--head);letter-spacing:-.03em;text-transform:none;white-space:nowrap}
 .st-line.l1{color:var(--mute);opacity:.55}
@@ -510,6 +522,16 @@ section{scroll-margin-top:72px}
 .aktion{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
 .aktion .tag{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:7px 12px;font:700 12px/1 var(--body);text-transform:uppercase;letter-spacing:.06em}
 .aktion p{margin:0;flex:1;min-width:200px}
+/* team: cards with photos, or a placeholder until the client sends portraits */
+.team-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,36px)}
+.team-head h2{margin:0}.team-head p{margin:0;max-width:30em;color:var(--mute)}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tm{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tm figure{margin:0;aspect-ratio:4/5;background:var(--card-2);display:grid;place-items:center;position:relative}
+.tm figure img{width:100%;height:100%;object-fit:cover}
+.tm figure svg{width:46%;height:auto;color:rgba(20,20,24,.16)}
+.tm figure em{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font:600 11px/1 var(--body);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.tm div{padding:14px 16px 16px}.tm b{display:block;font-size:16px}.tm small{color:var(--mute);font-size:13px}
 .jobs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--card);border-radius:var(--r);padding:clamp(24px,4vw,44px);border:1px solid var(--line)}
 .jobs .kick{margin:0 0 10px;color:var(--accent);font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
 .jobs .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -682,6 +704,11 @@ section{scroll-margin-top:72px}
   .h-panel .btn,.h-row .btn{width:100%}
   .h-type .pic{display:none}
   .h-cover{min-height:calc(100svh - 96px);padding:10px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tm div{padding:10px 12px 12px}
+  .gx{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
+  .gx button:nth-child(2){grid-column:auto}
+  .gx button:last-child:nth-child(even){grid-column:span 2}
   .h-ak{min-height:auto;padding:calc(env(safe-area-inset-top,0px) + 96px) 18px 40px;align-items:flex-end}
   .h-ak::before{background:linear-gradient(0deg,rgba(15,16,19,.96) 0%,rgba(15,16,19,.82) 55%,rgba(15,16,19,.55) 100%)}
   .h-ak h1{font-size:clamp(36px,10.5vw,46px)}
@@ -929,13 +956,15 @@ const CFG = {
  },
  "stage": {
   "l1": [
-   "Unsere",
-   "Werkstatt"
+   "",
+   ""
   ],
   "l2": [
-   "in",
-   "Augsburg"
-  ]
+   "",
+   ""
+  ],
+  "title": "Einblick in die Werkstatt",
+  "text": "Hebebühnen, Reifenmontage und über 150 Reifensätze auf Lager. Tippen Sie auf ein Foto, um es groß zu sehen."
  },
  "gallery": [
   {
@@ -1381,7 +1410,35 @@ const CFG = {
  },
  "fontsLocal": true,
  "legal": true,
- "api": "https://werkstatt-kult-augsburg.netlify.app"
+ "api": "https://werkstatt-kult-augsburg.netlify.app",
+ "galleryStyle": "grid",
+ "noTourThumb": true,
+ "team": {
+  "title": "Unser Team",
+  "text": "Die Menschen hinter Werkstatt Kult. Wir kennen Ihr Auto und nehmen uns Zeit für Ihre Fragen.",
+  "members": [
+   {
+    "name": "Yuliia",
+    "role": "Inhaberin · Termine & Beratung",
+    "photo": ""
+   },
+   {
+    "name": "Name",
+    "role": "Kfz-Mechatroniker",
+    "photo": ""
+   },
+   {
+    "name": "Name",
+    "role": "Kfz-Mechaniker",
+    "photo": ""
+   },
+   {
+    "name": "Name",
+    "role": "Reifenservice",
+    "photo": ""
+   }
+  ]
+ }
 };
 const LIVE = !!CFG.live, API = CFG.api || ''; let BUSY = {}, CAP = CFG.capacity || 1, SEND = false;
 /* live sites: prices, hours, promo and jobs come from the admin page; busy slots from confirmed bookings */
@@ -1528,6 +1585,19 @@ $('#intro').innerHTML = (CFG.rating ? '<div class="badge"><b>' + CFG.rating.scor
 /* ---------- stage slider + lightbox ---------- */
 (function(){
   const P = CFG.gallery, S = CFG.stage || {l1:['',''], l2:['','']}, box = $('#stage'), lb = $('#lb'), img = $('#lbImg');
+  if (CFG.galleryStyle === 'grid'){
+    $('#galerie').classList.add('gx-on'); box.className = '';
+    box.innerHTML = '<div class="gx-head"><h2>' + esc(S.title || 'Galerie') + '</h2>' + (S.text ? '<p>' + esc(S.text) + '</p>' : '') + '</div><div class="gx">'
+      + P.map((p,i) => '<button type="button" data-i="' + i + '" aria-label="Foto groß ansehen: ' + esc(p.alt) + '"><img src="' + p.src + '" alt="' + esc(p.alt) + '" loading="lazy"><span>' + esc(p.alt) + '</span></button>').join('') + '</div>';
+    let lbCur = 0; const show = i => { lbCur = (i + P.length) % P.length; img.src = P[lbCur].src; img.alt = P[lbCur].alt; };
+    box.querySelectorAll('.gx button').forEach(b => b.onclick = () => { show(+b.dataset.i); lb.showModal(); });
+    lb.querySelector('.x').onclick = () => lb.close();
+    lb.querySelector('.prev').onclick = () => show(lbCur - 1);
+    lb.querySelector('.next').onclick = () => show(lbCur + 1);
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-in')) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(lbCur - 1); if (e.key === 'ArrowRight') show(lbCur + 1); });
+    return;
+  }
   box.innerHTML = '<p class="st-line l1"><span>' + esc(S.l1[0]) + '</span><span>' + esc(S.l1[1]) + '</span></p>'
     + '<p class="st-line l2"><span>' + esc(S.l2[0]) + '</span><span>' + esc(S.l2[1]) + '</span></p>'
     + '<div class="st-cards">' + P.map(p => '<button class="st-card" type="button" aria-label="Foto groß ansehen: ' + esc(p.alt) + '"><img src="' + p.src + '" alt="' + esc(p.alt) + '" loading="lazy"><span class="glass">' + esc(p.alt) + '</span></button>').join('') + '</div>';
@@ -1557,7 +1627,7 @@ const cart = new Map();   // item id -> qty
 const st = {day:null, time:null, persons:null, occasion:null, service:null, ans:{}, photo:null};
 let tab = 0;
 $('#mTitle').textContent = CFG.menuTitle; $('#mSub').textContent = CFG.menuSub; $('#mNote').textContent = CFG.menuNote;
-$('#tourThumb').src = CFG.menuPhoto;
+if (CFG.noTourThumb) $('#tourThumb').remove(); else $('#tourThumb').src = CFG.menuPhoto;
 const ITEMS = []; CFG.menu.forEach((c,ci) => c.items.forEach((it,ii) => ITEMS.push(Object.assign({id:ci + '-' + ii, cat:ci}, it))));
 function renderTabs(){
   $('#tabs').innerHTML = CFG.menu.map((c,i) => '<button class="tcard" role="tab" type="button" aria-selected="' + (i===tab) + '" data-i="' + i + '"><img src="' + (c.photo || CFG.menuPhoto) + '" alt="" loading="lazy"><span class="glass">' + esc(c.cat) + '<small>' + c.items.length + (c.items.length === 1 ? ' Eintrag' : ' Einträge') + '</small></span></button>').join('');
@@ -1897,6 +1967,12 @@ if (CFG.jobs && CFG.jobs.on && CFG.jobs.title){
   $('#faq').insertAdjacentHTML('beforebegin', '<section class="sec wrap" id="jobs" aria-labelledby="jTitle"><div class="inner jobs"><div><p class="kick">Jobs</p><h2 id="jTitle">' + esc(J.title) + '</h2><p class="mute">' + esc(J.text || '') + '</p>'
     + '<div class="acts"><a class="pill-dark" href="' + wa + '" target="_blank" rel="noopener">Per WhatsApp bewerben</a><a class="btn" style="border:1px solid var(--line);color:var(--text);padding:13px 22px;font-size:12px" href="tel:' + tel + '">Anrufen</a></div></div>'
     + (J.items && J.items.length ? '<ul class="jlist">' + J.items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div></section>');
+}
+if (CFG.team && CFG.team.members){
+  const T = CFG.team, ph = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.6-4.4 4.1-7.2 8.5-7.2s7.9 2.8 8.5 7.2z"/></svg><em>Foto folgt</em>';
+  const html = '<section class="sec wrap" id="team" aria-labelledby="tTitle"><div class="inner"><div class="team-head"><h2 id="tTitle">' + esc(T.title || 'Unser Team') + '</h2>' + (T.text ? '<p>' + esc(T.text) + '</p>' : '') + '</div>'
+    + '<div class="team">' + T.members.map(m => '<article class="tm"><figure>' + (m.photo ? '<img src="' + m.photo + '" alt="' + esc(m.name) + '" loading="lazy">' : ph) + '</figure><div><b>' + esc(m.name) + '</b><small>' + esc(m.role) + '</small></div></article>').join('') + '</div></div></section>';
+  ($('#jobs') || $('#faq')).insertAdjacentHTML('beforebegin', html);
 }
 })();
 </script>
