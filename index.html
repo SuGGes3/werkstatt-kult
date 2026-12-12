@@ -11,39 +11,33 @@
    about badge + cards, tilted photo slider in a giant phrase, menu as tour panel, order / reservation via WhatsApp, reviews, FAQ, contact, logo footer. */
 :root{
   color-scheme:light;
-  --bg:#f4f5f7;
+  --bg:#f7f7f5;
   --card:#ffffff;
-  --card-2:#eceef1;
-  --line:rgba(17,18,21,.10);
-  --text:#15161a;
-  --mute:#5d6068;
+  --card-2:#ececea;
+  --line:rgba(20,20,24,.13);
+  --text:#18191c;
+  --mute:#62646b;
   --accent:#c8102e;
   --on-accent:#ffffff;
   --star:#c8102e;
-  --nav-bg:rgba(255,255,255,.94);
-  --foot-bg:#111215;
-  --foot-ink:#eeeff1;
-  --head:"Inter","Helvetica Neue",Arial,sans-serif;
+  --nav-bg:rgba(243,242,239,.94);
+  --foot-bg:#18191c;
+  --foot-ink:#f3f2ef;
+  --head:"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:"Inter","Helvetica Neue",Arial,sans-serif;
-  --serif:"Inter","Helvetica Neue",Arial,sans-serif;
-  --head-w:800;
+  --serif:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --head-w:700;
   --head-case:none;
-  --head-ls:-.025em;
-  --hero-bg:#111215;
+  --head-ls:-.03em;
+  --hero-bg:#1c1d21;
   --hero-edge:#18191c;
   --hero-hi:#7a1020;
   --hero-lo:#0d0e10;
   --panel-bg:#ffffff;
-  --panel-ink:#1d1e21;
+  --panel-ink:#18191c;
   --panel-border:1px solid rgba(20,20,24,.10);
   --panel-btn:#c8102e;
   --panel-btn-ink:#ffffff;
-  --soft-hi:#c8102e;
-  --head-stretch:100%;
-  --h2-case:none;
-  --accent-hi:#ff4757;
-  --btn-r:8px;
-  --r:12px;
   --r:16px;
 }
 *{box-sizing:border-box}
@@ -882,32 +876,34 @@ const CFG = {
   "long": "Termin buchen"
  },
  "hero": {
-  "type": "ak",
-  "photo": "img/g3.webp",
-  "alt": "Reifenmontage in der Werkstatt",
-  "pos": "60% 50%",
-  "tag": "Fair. Schnell. Ehrlich.",
-  "title": "Ihre Werkstatt<br>in Augsburg.<br><em>Feste Preise.</em>",
-  "sub": "Räder, Reifen, Ölwechsel und Check vor dem TÜV. Oder Sie mieten Hebebühne und Werkzeug und schrauben selbst. Termin online in einer Minute.",
-  "btn2": "Preise ansehen",
-  "btn2href": "#karte",
+  "type": "studio",
+  "photo": "img/g1.webp",
+  "shade": true,
+  "alt": "Auto auf der Hebebühne",
+  "tags": [
+   "Räderwechsel ab 80 €",
+   "Ölwechsel 99 €",
+   "Hebebühne mieten"
+  ],
+  "title": "Ihr Auto.<br>Fester Preis.<br><em class=\"it\">Termin online.</em>",
+  "sub": "Kfz-Werkstatt in Augsburg. Räder, Öl, Filter und Check vor dem TÜV – in einer Minute gebucht.",
+  "card": {
+   "chip": "Mietwerkstatt",
+   "lines": [
+    "~Selbst~ schrauben?",
+    "Hebebühne",
+    "~ab~ 12 € pro Stunde."
+   ],
+   "btn": "Hebebühne buchen"
+  },
   "facts": [
-   [
-    "99 €",
-    "Ölwechsel komplett"
-   ],
-   [
-    "150+",
-    "Reifensätze auf Lager"
-   ],
-   [
-    "7 Tage",
-    "auch abends, nach Termin"
-   ]
+   "Alle Preise brutto",
+   "Über 150 Reifensätze auf Lager",
+   "Auch abends und am Wochenende"
   ]
  },
  "about": {
-  "title": "Willkommen bei Werkstatt Kult",
+  "title": "Über uns",
   "photo": "img/g1.webp",
   "alt": "Auto auf der Hebebühne",
   "quote": {
@@ -1184,53 +1180,6 @@ const CFG = {
    "Derchingerstr. 141, 86165 Augsburg."
   ]
  ],
- "noStage": true,
- "services": {
-  "title": "Unsere Leistungen",
-  "note": "Alle Preise sind Bruttopreise. Tippen Sie auf eine Leistung, um alle Preise zu sehen.",
-  "btn": "Alle Preise ansehen",
-  "items": [
-   {
-    "title": "Räder & Reifen",
-    "price": "ab 80 €",
-    "text": "Räderwechsel, Montage, Wuchten. Über 150 Reifensätze auf Lager.",
-    "photo": "img/g2.webp",
-    "priceFrom": "0-0",
-    "pricePrefix": "ab "
-   },
-   {
-    "title": "Ölwechsel",
-    "price": "99 €",
-    "text": "Bis 5 Liter Motoröl, Entsorgung und Arbeit inklusive.",
-    "photo": "img/g3.webp",
-    "priceFrom": "1-0"
-   },
-   {
-    "title": "Filter & Check",
-    "price": "ab 15 €",
-    "text": "Luft-, Innenraum- und Kraftstofffilter, Check vor TÜV oder Kauf.",
-    "photo": "img/g5.webp",
-    "priceFrom": "2-0",
-    "pricePrefix": "ab "
-   },
-   {
-    "title": "Werkstatt mieten",
-    "price": "ab 8 €/Std.",
-    "text": "Hebebühne, Grube oder Arbeitsplatz stundenweise oder den ganzen Tag.",
-    "photo": "img/g6.webp",
-    "priceFrom": "3-2",
-    "pricePrefix": "ab "
-   }
-  ],
-  "soft": true
- },
- "banner": {
-  "photo": "img/g1.webp",
-  "big": "12 €",
-  "title": "Hebebühne<br>mieten",
-  "text": "Selbst schrauben: 12 € pro Stunde oder 120 € für den ganzen Tag. Mindestens 1 Stunde, auch abends und am Wochenende.",
-  "btn": "Hebebühne buchen"
- },
  "live": true,
  "capacity": 1,
  "questions": {
@@ -1431,7 +1380,6 @@ const CFG = {
  },
  "fontsLocal": true,
  "legal": true,
- "layout": "f1",
  "api": "https://werkstatt-kult-augsburg.netlify.app"
 };
 const LIVE = !!CFG.live, API = CFG.api || ''; let BUSY = {}, CAP = CFG.capacity || 1, SEND = false;
